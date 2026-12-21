@@ -121,3 +121,8 @@ def export_agents_csv():
     return Response(content=content, media_type='text/csv; charset=utf-8',
                     headers={'Content-Disposition':'attachment; filename="agents.csv"',
                              'Cache-Control':'no-store'})
+
+
+# Advisory governance routes share the existing API authentication middleware.
+from governance_api import router as governance_router
+app.include_router(governance_router)
