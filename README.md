@@ -43,6 +43,14 @@ flowchart LR
 - **Portable setup:** the application can be run locally with documented tooling; no paid external API keys are required.
 - **Explicit boundaries:** this is a demonstrable MVP. Auth, tenancy, logging, scalability and operational security need additional engineering before production use.
 
+## Governed agent decisions (experimental)
+
+A reusable Python decision ledger with default-deny tool policies, independent review credentials, request idempotency and hash-linked decision receipts. No model calls or external execution. See [the governed decisions walkthrough](docs/GOVERNANCE.md) for configuration, limitations and a reproducible example.
+
+## Integration preview
+
+[Private model routing, simulation, dashboard and isolated public MCP lab](docs/INTEGRATION.md). Experimental; no production deployment or marketplace approval claimed.
+
 ## Local development
 
 ```bash
@@ -53,7 +61,7 @@ uvicorn main:app --reload
 ```
 Open http://localhost:8000 for the demo, or http://localhost:8000/docs for API documentation.
 
-Rules are case-insensitive substring matches, evaluated in their configured order. This is **not** a language model or autonomous AI agent.
+Rules are case-insensitive whole-word/phrase matches, evaluated in their configured order. This is **not** a language model or autonomous AI agent.
 
 ## Tests
 
@@ -81,5 +89,5 @@ Local demonstration only; do not deploy publicly with real customer data as-is. 
 ## Project maintenance
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — development conventions and review expectations
-- [.github/workflows/checks.yml](.github/workflows/checks.yml) — automated checks
+- [.github/workflows/ci.yml](.github/workflows/checks.yml) — automated checks
 - [CHANGELOG.md](CHANGELOG.md) — release notes
