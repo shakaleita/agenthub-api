@@ -3,6 +3,11 @@ import json
 import urllib.request
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class AgentHub:
     def __init__(self, base_url="http://127.0.0.1:8000", api_token=""):
         self.base = base_url.rstrip("/")
@@ -14,7 +19,7 @@ class AgentHub:
             headers["X-Agent-Token"] = agent_token
         req = urllib.request.Request(self.base + "/api/control/" + path,
                     data=None if payload is None else json.dumps(payload).encode(), headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as response:
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=30) as response:
             return json.load(response)
 
     def simulate(self, **scenario):

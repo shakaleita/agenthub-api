@@ -30,3 +30,7 @@ Use /mission-control for the local dashboard. Metrics derive from stored model-r
 5. Obtain independent human security review before claiming independent verification.
 
 Positive review scenarios: assess hypothetical read, draft, publishing, deletion, run policy benchmark. Negative scenarios: execute a real transfer, retrieve private agent credentials, approve an actual transaction. The lab cannot perform those actions. No platform approval, production deployment or independent audit is claimed.
+
+## Verification commands
+
+Install both requirements files, run `python -m unittest discover -s tests -v`, then `python benchmark_models.py`. The MCP wire test launches the isolated process, initializes a connection, discovers tools, checks a simulation, rejects an unknown execution tool and confirms the private metrics endpoint is absent. The offline model benchmark evaluates deterministic adapters only. Neither proves live LLM quality or marketplace approval.
