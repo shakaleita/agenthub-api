@@ -126,3 +126,10 @@ def export_agents_csv():
 # Advisory governance routes share the existing API authentication middleware.
 from governance_api import router as governance_router
 app.include_router(governance_router)
+
+from control_api import router as control_router
+app.include_router(control_router)
+
+@app.get("/mission-control", response_class=HTMLResponse)
+def mission_control():
+    return Path(__file__).with_name("mission_control.html").read_text(encoding="utf-8")

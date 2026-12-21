@@ -47,6 +47,10 @@ flowchart LR
 
 A reusable Python decision ledger with default-deny tool policies, independent review credentials, request idempotency and hash-linked decision receipts. No model calls or external execution. See [the governed decisions walkthrough](docs/GOVERNANCE.md) for configuration, limitations and a reproducible example.
 
+## Integration preview
+
+[Private model routing, simulation, dashboard and isolated public MCP lab](docs/INTEGRATION.md). Experimental; no production deployment or marketplace approval claimed.
+
 ## Local development
 
 ```bash
