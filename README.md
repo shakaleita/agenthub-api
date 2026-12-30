@@ -1,5 +1,7 @@
 # AgentHub API
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **Rule-based automation API in Python and FastAPI — source code and local demo.**
 
