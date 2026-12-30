@@ -1,5 +1,11 @@
 # AgentHub API
 
+<!-- DS9-discovery -->
+**Rule-based automation API in Python and FastAPI — source code and local demo.**
+
+Deterministic rules engine, agent execution history and audit trail; no paid AI service required. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **Automation you can explain, replay and inspect.**
 
