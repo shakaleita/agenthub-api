@@ -1,5 +1,16 @@
 # AgentHub API
 
+<!-- DS9-visitor-intro -->
+**Automation you can explain, replay and inspect.**
+
+Configure keyword rules, execute sample input and inspect the recorded decision. No generative model or paid AI API is needed for the rules engine.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/agenthub-api/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Automation / Rules Engine** · Python · FastAPI · SQLite · Portfolio case study
 
 > A deterministic, configurable rules-based agent execution API with audit history, without paid AI services.
