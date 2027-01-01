@@ -121,3 +121,24 @@ def export_agents_csv():
     return Response(content=content, media_type='text/csv; charset=utf-8',
                     headers={'Content-Disposition':'attachment; filename="agents.csv"',
                              'Cache-Control':'no-store'})
+
+
+class RuleCase(BaseModel):
+    text:str=Field(min_length=1,max_length=2000)
+    expected_output:str=Field(min_length=1,max_length=2000)
+class RuleSuite(BaseModel):
+    cases:list[RuleCase]=Field(min_length=1,max_length=50)
+
+@app.post('/api/agents/{id}/evaluate')
+def evaluate_suite(id:int,payload:RuleSuite):
+    """Test saved deterministic rules against expectations without recording runs."""
+    with conn() as db:
+        agent=get_agent(db,id)
+        results=[]
+        for index,case in enumerate(payload.cases,1):
+            match=find_matching_rule(agent['rules'],case.text)
+            actual=match['response'] if match else agent['fallback']
+            results.append({'case':index,'passed':actual==case.expected_output,
+                            'matched_keyword':match['keyword'] if match else None})
+        return {'passed':sum(r['passed'] for r in results),'total':len(results),
+                'results':results,'saved_to_history':False}
