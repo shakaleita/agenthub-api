@@ -2,6 +2,16 @@ import os, tempfile, unittest, importlib, sys
 from pathlib import Path
 from fastapi.testclient import TestClient
 class AgentHubTest(unittest.TestCase):
+
+    def test_rule_suite_does_not_persist_input(self):
+        a=self.client.post('/api/agents',json={'name':'QA Suite','fallback':'Unknown','rules':[{'keyword':'ship','response':'Shipping'}]}).json()['id']
+        cases=[{'text':'SHIP now','expected_output':'Shipping'},{'text':'spaceship','expected_output':'Unknown'},{'text':'other','expected_output':'Wrong'}]
+        r=self.client.post(f'/api/agents/{a}/evaluate',json={'cases':cases})
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(r.json()['passed'],2)
+        self.assertFalse(r.json()['saved_to_history'])
+        self.assertEqual(self.client.get(f'/api/agents/{a}/runs').json(),[])
+
     def test_transaction_rolls_back_on_failure(self):
         """An exception must never leave a partially written transaction."""
         from importlib import import_module
